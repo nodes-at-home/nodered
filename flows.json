@@ -48,12 +48,6 @@
         ]
     },
     {
-        "id": "6ced38ac.829508",
-        "type": "websocket-listener",
-        "path": "/mqtt_to_websocket",
-        "wholemsg": "true"
-    },
-    {
         "id": "7bc3dc1a.d27a94",
         "type": "mqtt-broker",
         "name": "",
@@ -1434,8 +1428,7 @@
         "y": 1060,
         "wires": [
             [
-                "dd45aa8e.25e4d8",
-                "1c34ee99e17a418c"
+                "dd45aa8e.25e4d8"
             ]
         ]
     },
@@ -1599,14 +1592,11 @@
         "name": "S-Röntgental (every 10 min)",
         "props": [
             {
-                "p": "payload",
-                "v": "A=1@X=13514302@Y=52649065@",
-                "vt": "str"
+                "p": "payload"
             },
             {
                 "p": "topic",
-                "v": "",
-                "vt": "string"
+                "vt": "str"
             }
         ],
         "repeat": "600",
@@ -1614,7 +1604,7 @@
         "once": true,
         "onceDelay": "",
         "topic": "",
-        "payload": "A=1@X=13514302@Y=52649065@",
+        "payload": "900350162",
         "payloadType": "str",
         "x": 200,
         "y": 960,
@@ -1761,7 +1751,7 @@
                 "t": "set",
                 "p": "url",
                 "pt": "msg",
-                "to": "\"https://fahrinfo.vbb.de/restproxy/\" & $flowContext(\"vbb_access_version\") & \"/departureBoard?format=json&accessId=\" & $flowContext(\"vbb_access_id\") & \"&id=\" & payload",
+                "to": "\"https://vbb.hafas.cloud/api/fahrinfo/latest/departureBoard?format=json&accessId=\" & $flowContext(\"vbb_access_id\") & \"&extId=\" & payload",
                 "tot": "jsonata"
             },
             {
@@ -1790,13 +1780,10 @@
         "name": "Bus 893 (every 10 min)",
         "props": [
             {
-                "p": "payload",
-                "v": "A=1@O=Zepernick, Inntaler Str.@X=13534150@Y=52648319@U=86@L=900350173@B=1@V=3.9,@p=1544015948@",
-                "vt": "str"
+                "p": "payload"
             },
             {
                 "p": "topic",
-                "v": "",
                 "vt": "str"
             }
         ],
@@ -1805,7 +1792,7 @@
         "once": true,
         "onceDelay": 0.1,
         "topic": "",
-        "payload": "A=1@O=Zepernick, Inntaler Str.@X=13534150@Y=52648319@U=86@L=900350173@B=1@V=3.9,@p=1544015948@",
+        "payload": "900350173",
         "payloadType": "str",
         "x": 190,
         "y": 1000,
@@ -2093,7 +2080,7 @@
                 "t": "set",
                 "p": "url",
                 "pt": "msg",
-                "to": "\"https://fahrinfo.vbb.de/restproxy/\" & $flowContext(\"vbb_access_version\") & \"/departureBoard?format=json&accessId=\" & $flowContext(\"vbb_access_id\") & \"&id=\" & payload",
+                "to": "\"https://vbb.hafas.cloud/api/fahrinfo/latest/departureBoard?format=json&accessId=\" & $flowContext(\"vbb_access_id\") & \"&extId=\" & payload",
                 "tot": "jsonata"
             },
             {
@@ -2649,57 +2636,6 @@
         "wires": [
             [
                 "99dcb32338ae41db"
-            ]
-        ]
-    },
-    {
-        "id": "83b637584fba0b12",
-        "type": "function",
-        "z": "c9cf8bbb.029148",
-        "name": "version",
-        "func": "node.status ( \n    { \n        fill: \"blue\", \n        shape: \"dot\", \n        text: msg.payload \n    } \n);\n\nreturn msg;",
-        "outputs": 1,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 600,
-        "y": 1120,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "1c34ee99e17a418c",
-        "type": "change",
-        "z": "c9cf8bbb.029148",
-        "name": "set version",
-        "rules": [
-            {
-                "t": "set",
-                "p": "payload",
-                "pt": "msg",
-                "to": "2.32",
-                "tot": "str"
-            },
-            {
-                "t": "set",
-                "p": "vbb_access_version",
-                "pt": "flow",
-                "to": "payload",
-                "tot": "msg"
-            }
-        ],
-        "action": "",
-        "property": "",
-        "from": "",
-        "to": "",
-        "reg": false,
-        "x": 430,
-        "y": 1120,
-        "wires": [
-            [
-                "83b637584fba0b12"
             ]
         ]
     },
@@ -5254,115 +5190,6 @@
         "info": "",
         "x": 90,
         "y": 180,
-        "wires": []
-    },
-    {
-        "id": "14ed1f77.bf7501",
-        "type": "mqtt in",
-        "z": "fc8ae83a.bd2f98",
-        "name": "",
-        "topic": "#",
-        "qos": "0",
-        "broker": "7bc3dc1a.d27a94",
-        "inputs": 0,
-        "x": 90,
-        "y": 400,
-        "wires": [
-            [
-                "f04129d8.f50598"
-            ]
-        ]
-    },
-    {
-        "id": "3989863d.b4199a",
-        "type": "debug",
-        "z": "fc8ae83a.bd2f98",
-        "name": "",
-        "active": false,
-        "console": "false",
-        "complete": "true",
-        "x": 350,
-        "y": 340,
-        "wires": []
-    },
-    {
-        "id": "36ff6238.00dc1e",
-        "type": "websocket out",
-        "z": "fc8ae83a.bd2f98",
-        "name": "",
-        "server": "6ced38ac.829508",
-        "client": "",
-        "x": 470,
-        "y": 400,
-        "wires": []
-    },
-    {
-        "id": "7bf61ce9.860884",
-        "type": "websocket in",
-        "z": "fc8ae83a.bd2f98",
-        "name": "",
-        "server": "6ced38ac.829508",
-        "client": "",
-        "x": 150,
-        "y": 340,
-        "wires": [
-            [
-                "3989863d.b4199a"
-            ]
-        ]
-    },
-    {
-        "id": "f04129d8.f50598",
-        "type": "delay",
-        "z": "fc8ae83a.bd2f98",
-        "name": "delay",
-        "pauseType": "delay",
-        "timeout": "5",
-        "timeoutUnits": "seconds",
-        "rate": "100",
-        "nbRateUnits": "20",
-        "rateUnits": "second",
-        "randomFirst": "1",
-        "randomLast": "5",
-        "randomUnits": "seconds",
-        "drop": false,
-        "outputs": 1,
-        "x": 230,
-        "y": 400,
-        "wires": [
-            [
-                "36ff6238.00dc1e"
-            ]
-        ]
-    },
-    {
-        "id": "eb6f60f9.ebc5b",
-        "type": "comment",
-        "z": "fc8ae83a.bd2f98",
-        "name": "send topics to websocket",
-        "info": "link:\nfile:///C:/Users/andre/Documents/GIT/d3-MQTT-Topic-Tree/mqtt_topic_tree.html",
-        "x": 730,
-        "y": 400,
-        "wires": []
-    },
-    {
-        "id": "3cecb250.4900ce",
-        "type": "comment",
-        "z": "fc8ae83a.bd2f98",
-        "name": "mqtt topics to websocket",
-        "info": "",
-        "x": 150,
-        "y": 300,
-        "wires": []
-    },
-    {
-        "id": "c8e327bb.3762a8",
-        "type": "comment",
-        "z": "fc8ae83a.bd2f98",
-        "name": "listen to hello message",
-        "info": "",
-        "x": 720,
-        "y": 340,
         "wires": []
     },
     {
